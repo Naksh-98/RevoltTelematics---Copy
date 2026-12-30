@@ -34,3 +34,16 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+
+## API and environment
+
+The app runs on built-in demo data until a backend is set. See [docs/api.md](docs/api.md) and `.env.example`.
+
+## Browser tests
+
+`npm run test:e2e` builds the app and runs the tests in `tests/` with Microsoft Edge. Ports 3100, 3101 and 4100 must be free. It replaces the production build in `.next`, so stop any `next start` of this project first; `next dev` can keep running.
+
+- `tests/demo`: the app on its built-in demo data
+- `tests/live`: the app against a fake backend that can fail, time out or reject the session
+
+After a build, run one file with `npx playwright test tests/demo/auth.spec.ts`. Add `--trace=on` to record what happened.
